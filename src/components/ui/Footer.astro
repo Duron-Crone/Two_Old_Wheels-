@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import { SITE } from '@/consts';
 import { lireReglages, telephoneInternational } from '@/lib/contenu';
+import { cheminPublic } from '@/utils/chemin';
 import logoOnDark from '@/assets/images/logo-on-dark.png';
 
 const reglages = await lireReglages();
+const accueil = cheminPublic(Astro.url.pathname) === '/';
 ---
 
 <footer class="mt-28 bg-ink-900 text-paper-200 relative overflow-hidden">
@@ -53,6 +55,13 @@ const reglages = await lireReglages();
       <p class="font-mono text-[0.7rem] text-paper-200/60">
         &copy; {new Date().getFullYear()} {SITE.name}. Tous droits réservés.
       </p>
+      {/* Sur l'accueil seulement : Google voit d'un mauvais œil un lien répété dans tous les pieds de page. */}
+      {accueil && (
+        <p class="font-mono text-[0.7rem] text-paper-200/60">
+          Site réalisé par{' '}
+          <a href="https://sitedespros.com/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] underline underline-offset-2 hover:text-rust-400 transition-colors duration-200 ease-clack">sitedespros</a>
+        </p>
+      )}
       <a href="/mentions-legales" class="inline-flex items-center min-h-[44px] font-mono text-[0.7rem] uppercase tracking-wide text-paper-200/60 hover:text-rust-400 transition-colors duration-200 ease-clack">
         Mentions légales
       </a>
